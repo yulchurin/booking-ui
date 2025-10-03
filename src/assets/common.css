@@ -1,0 +1,141 @@
+.content-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+}
+.container {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+.centered_butt {
+    width: 100%;
+    text-align: center;
+}
+.w100 {
+    width: 100%;
+}
+.w80 {
+    width: 80%;
+}
+.cc__ {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.services-item h3 {
+    color:#424242;
+}
+.services-item table {
+    border-spacing: 0 8px;
+    width: 100%;
+    font-size: 14px;
+}
+.services-item table td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.colored {
+    width: 5px;
+    border-radius: 5px 0 0 5px;
+    padding: 0;
+}
+.price {
+    text-align: right;
+    padding-left: 8px;
+    color: #474747;
+    white-space: nowrap;
+    vertical-align: top;
+}
+.name {
+    padding-left: 10px;
+    text-align: left;
+}
+.time {
+    margin-top:5px
+}
+.circle-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #ccc;
+}
+.circle-icon.hairdresser {
+    background: #9575cd;
+    border: 3px solid #b7a8d3;
+}
+.circle-icon.beauty {
+    background: #f06292;
+    border: 3px solid #f7acc5;
+}
+.circle-icon.health {
+    background: #AED581;
+    border: 3px solid #bfdf99;
+}
+.circle-icon.others {
+    background:#90a4ae;
+    border: 3px solid #ccc;
+}
+.colored-hairdresser {
+    background: #c3b8d7;
+}
+.colored-beauty {
+    background: #fdafca;
+}
+.colored-health {
+    background: #e2fbc6;
+}
+.colored-others {
+    background: #e1e1e1;
+}
+.e60p {
+    min-height: calc(100vh + 60px);
+    padding-bottom: 60px;
+}
+.mt2e {
+    margin-top: 2em;
+}
+.mt1e {
+    margin-top: 1em;
+}
+.bottom-menu-layer {
+    /*backdrop-filter: blur(10px);*/
+    /*-webkit-backdrop-filter: blur(10px);*/
+    background: rgba(255, 255, 255, 0.85);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 1000;
+    border-top: 1px solid var(--el-color-info-light-9);
+}
+.bottom-menu-layer .buttons  {
+    padding: 10px;
+    border: none;
+    display: grid;
+    grid-auto-flow: column;  /* Располагаем элементы в колонку (в строку) */
+    gap: 0;
+}
+.bottom-menu-layer .buttons button {
+    border: none;
+    color: var(--el-color-info);
+    margin: auto;
+    width: 93%;
+}
+.bottom-menu-layer .buttons button:active {
+    border: none;
+    background-color: white;
+}
+.transparent-button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.transparent-button .el-icon {
+    color: var(--el-color-info);
+}

@@ -1,0 +1,42 @@
+stages:
+  - build
+  - deploy
+
+.prod:
+  only:
+    - main
+  environment:
+    name: production
+    url: https://bookingmates.pro
+
+.login:
+  before_script:
+    - echo -n $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+
+Build:
+  when: always
+  stage: build
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - cp $DOT_ENV $CI_PROJECT_DIR/.env
+    - docker pull registry.gitlab.com/102.team/booking-mates-ui:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-ui:latest --tag registry.gitlab.com/102.team/booking-mates-ui:latest . --progress=plain
+    - docker push registry.gitlab.com/102.team/booking-mates-ui:latest
+
+Deploy:
+  stage: deploy
+  when: on_success
+  extends:
+    - .login
+    - .prod
+  tags:
+    - deploy
+  script:
+    - docker service update --force bookings_ui
+  needs:
+    - Build
+
